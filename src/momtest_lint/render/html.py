@@ -14,6 +14,7 @@ from typing import Any
 from . import esc
 from .fonts import MONO, SANS, font_face_css
 from .paper import grade_stamp, strip, tick_path, turn_marks
+from .presentation import enhance_report
 from .story import SHORT, context, credited_turns, fmt_time, headline, interviewer_name, participant_name, teacher_note
 
 CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:"
@@ -359,6 +360,7 @@ def _llm(result: dict[str, Any]) -> str:
     )
 
 
+@enhance_report
 def render_html(result: dict[str, Any]) -> str:
     score = result["score"]
     title = headline(result)
