@@ -1,15 +1,16 @@
 # momtest-lint
 
-**Grades the interviewer, not the interview.** An *Interviewer Score* for customer-interview transcripts, built for PMs, UX researchers and founders. It catches leading questions, future-tense traps and pitching before they end up in your synthesis.
+momtest-lint grades the interviewer in customer-interview transcripts, for PMs, UX researchers and founders: it flags leading questions, future-tense traps and pitching, and suggests a better question for each one.
+
+![Share card: "Jordan pitched more than they listened", Interviewer Score 3, grade F, with the transcript drawn as a red-pen-marked strip of turns](examples/output/bad_pitchy_interview.svg)
+
+[![HTML report for the same interview: the finding as the title, key figures, and the graded transcript paper](docs/report.png)](examples/output/bad_pitchy_interview.html)
 
 [![CI](https://github.com/yashkkapilesh/momtest-lint/actions/workflows/ci.yml/badge.svg)](https://github.com/yashkkapilesh/momtest-lint/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
-
-![demo](docs/demo.gif)
-<!-- Demo GIF placeholder: record it with `vhs docs/demo.tape` (https://github.com/charmbracelet/vhs) -->
 
 ## What's New
 
@@ -39,7 +40,7 @@ momtest-lint --demo
 Then try it on your own interview:
 
 ```bash
-momtest-lint call.vtt                                   # Interviewer Score card in the terminal
+momtest-lint call.vtt                                   # the finding, score and top fixes in the terminal
 momtest-lint call.vtt --interviewer "Sam" -f html -o report.html
 momtest-lint call.txt --out-dir reports/ --redact       # html + svg card + json + md + sarif + badge
 momtest-lint research/*.srt --fail-under 70             # exit 1 if any interview scores below 70
@@ -50,46 +51,49 @@ momtest-lint research/*.srt --fail-under 70             # exit 1 if any intervie
 Real output from `momtest-lint examples/bad_pitchy_interview.txt --max-fixes 3` (a founder pitching a scheduling app to a restaurant manager):
 
 ```text
-momtest-lint 0.1.0 · examples/bad_pitchy_interview.txt
-Interviewer: Jordan (detected by most-questions) · Participants: Maria
+momtest-lint 0.1.0   examples/bad_pitchy_interview.txt
+Interviewer  Jordan (guessed: asks the most questions)
+Participant  Maria
 
-  +-------------------------------------------+
-  |  INTERVIEWER SCORE    3/100   grade F     |
-  |  Pitch, not interview                     |
-  +-------------------------------------------+
-  Leading questions       3
-  Interviewer talk time   59.5%  (target <= 25%)
-  Future-tense traps      5
-  Questions asked         15  (0 credited as good)
+Jordan pitched more than they listened
+Interviewer Score  3/100  grade F, Pitch, not interview
 
-  Rule                          Count   Penalty
-  ML001 Leading question            3   -15 (cap 20)
-  ML002 Future-tense trap           5   -16 (cap 16)
-  ML003 Pitching                    4   -18 (cap 18)
-  ML004 Compliment fishing          4   -12 (cap 12)
-  ML005 Closed question             3   -6 (cap 8)
-  ML006 Interviewer talk ratio  59.5%   -14.8 (cap 15)
-  ML007 Stacked question            2   -6 (cap 9)
-  ML008 Missed follow-up            3   -9 (cap 15)
-  Good-behaviour bonus              0   +0 (cap 5)
+  Interviewer talk time       59.5%  target 25% or less
+  Leading questions               3
+  Future-tense traps              5
+  Questions asked                15  0 credited as good
 
-Top fixes (3 of 25):
-  #1 Jordan [ML003 Pitching]
-     "So before we start, let me tell you a little bit about what we're building. It's called ShiftPal."
-     -> Park the pitch until the end. Ask instead: "How are you handling this today?"
-  #1 Jordan [ML006 Interviewer talk ratio]
-     "Thanks so much for doing this, Maria! So before we start, let me tell you a little bit about what we're building. It's called ShiftPal. Our…"
-     -> Cut this to one short question and let them talk. Silence is fine.
-  #3 Jordan [ML001 Leading question]
-     "Scheduling is a huge pain for restaurant managers, right?"
-     -> Ask neutrally: "What was the hardest part the last time you did that?"
+Where the marks went                               Count   Points    Cap
+  ML001  Leading question                              3      -15     20
+  ML002  Future-tense trap                             5      -16     16
+  ML003  Pitching                                      4      -18     18
+  ML004  Compliment fishing                            4      -12     12
+  ML005  Closed question                               3       -6      8
+  ML006  Interviewer talk ratio                    59.5%    -14.8     15
+  ML007  Stacked question                              2       -6      9
+  ML008  Missed follow-up                              3       -9     15
+         Good-behaviour bonus                          0       +0      5
+         Interviewer Score, 100 - 96.8 + 0                      3
+
+Top fixes, 3 of 25
+  #1  line 4      Pitching
+      "So before we start, let me tell you a little bit about what we're
+      building. It's called ShiftPal."
+      Try: Park the pitch until the end. Ask instead: "How are you handling this
+      today?"
+  #1  line 4      Monologue
+      "Thanks so much for doing this, Maria! So before we start, let me tell you
+      a little bit about what we're building. It's called ShiftPal. Our…"
+      Try: Cut this to one short question and let them talk. Silence is fine.
+  #3  line 6      Leading
+      "Scheduling is a huge pain for restaurant managers, right?"
+      Try: Ask neutrally: "What was the hardest part the last time you did
+      that?"
 ```
 
 The three bundled examples score **3 (F)**, **62 (C)** and **100 (A)**. Every generated report is committed in [`examples/output/`](examples/output/): the [HTML report](examples/output/bad_pitchy_interview.html), the [SVG share card](examples/output/bad_pitchy_interview.svg), [JSON](examples/output/mediocre_interview.json), [Markdown](examples/output/mediocre_interview.md), [SARIF](examples/output/great_momtest_interview.sarif), and a [redacted run](examples/output/redacted/).
 
-| Share card | HTML report |
-|---|---|
-| ![card](examples/output/bad_pitchy_interview.svg) | Every flagged turn is highlighted with the rule that fired and a suggested better question. Credited questions get a green edge. One file, no JavaScript, strict CSP. |
+Every report reads like a graded paper: the finding is the title, the transcript is drawn as a strip of turns with red-pen circles, underlines and ticks taken from the real findings, and each flagged question comes with a better one to ask. One file, no JavaScript, strict CSP, light and dark themes.
 
 Badge snippet (`--format badge`):
 
@@ -133,9 +137,9 @@ Each question gets at most one classification. Priority order is compliment > le
 
 | Flag | Output |
 |---|---|
-| `-f text` (default) | Interviewer Score card + top fixes in the terminal |
-| `-f html` | Self-contained report with a highlighted transcript, per-turn rule tags and suggested rewrites |
-| `-f svg` | 1200×630 share card (system fonts, no external assets) |
+| `-f text` (default) | The finding, the score, the marks per rule and the top fixes, in 80 columns (colour only on a TTY; respects `NO_COLOR`) |
+| `-f html` | Self-contained report: the graded transcript, where the marks went, fixes grouped by rule, and the marked transcript |
+| `-f svg` | 1200×630 share card (bundled font embedded, no external assets) |
 | `-f json` | Full machine-readable result (score, breakdown, findings, turns) |
 | `-f md` | Markdown summary (PR comments, step summaries, research repos) |
 | `-f sarif` | SARIF 2.1.0 for GitHub code scanning |
@@ -198,7 +202,7 @@ Weights and thresholds can be tuned with `--config momtest-lint.json` (see [`exa
 
 ## Contributing
 
-Rules are small, pluggable classes. Adding one is about 20 lines plus a test. See [CONTRIBUTING.md](CONTRIBUTING.md) and open a [new rule proposal](.github/ISSUE_TEMPLATE/new_rule.yml). Please read the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues: see [SECURITY.md](SECURITY.md).
+Rules are small, pluggable classes. Adding one is about 20 lines plus a test. To record a terminal demo GIF, run `vhs docs/demo.tape` ([vhs](https://github.com/charmbracelet/vhs)). See [CONTRIBUTING.md](CONTRIBUTING.md) and open a [new rule proposal](.github/ISSUE_TEMPLATE/new_rule.yml). Please read the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues: see [SECURITY.md](SECURITY.md).
 
 ## Part of the PM tools family
 
@@ -220,3 +224,5 @@ If momtest-lint saved you from building on a leading question, a star helps othe
 ## License
 
 [MIT](LICENSE) © 2026 yashkkapilesh. momtest-lint grades interviewing technique, never people.
+
+Reports and share cards embed two bundled fonts, both under the SIL Open Font License 1.1: [Schibsted Grotesk](src/momtest_lint/assets/fonts/OFL-SchibstedGrotesk.txt) and [JetBrains Mono](src/momtest_lint/assets/fonts/OFL-JetBrainsMono.txt).

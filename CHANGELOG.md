@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Redesigned every visual surface around a graded interview paper: the HTML report (finding as the title, red-pen-marked transcript strip, scoring table, fixes grouped by rule, dark mode), the 1200×630 share card, and the terminal output (finding first, aligned columns, colour only on a TTY, `NO_COLOR` respected). Scores and findings are unchanged.
+- Bundled Schibsted Grotesk and JetBrains Mono (SIL OFL 1.1), embedded as data URIs.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

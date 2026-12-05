@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from importlib import resources
 from pathlib import Path
@@ -172,6 +173,11 @@ def _llm(result: dict[str, Any], args: argparse.Namespace) -> None:
         _info(args, f"[momtest-lint] LLM notes skipped: {exc}")
 
 
+def _use_color() -> bool:
+    """Colour only for an interactive terminal, and never when NO_COLOR is set (https://no-color.org)."""
+    return sys.stdout.isatty() and not os.environ.get("NO_COLOR") and os.environ.get("TERM") != "dumb"
+
+
 def _write(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
@@ -220,7 +226,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.out_dir or args.output or args.format != "text":
         if args.format == "text":
-            body = "\n".join(render_text(r, args.max_fixes) for r in results)
+            color = not args.output and _use_color()
+            body = "\n".join(render_text(r, args.max_fixes, color=color) for r in results)
         elif args.format in ("json", "sarif") and len(results) > 1:
             body = json.dumps([json.loads(RENDERERS[args.format](r)) for r in results], indent=2) + "\n"
         else:
@@ -231,7 +238,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             sys.stdout.write(body)
     elif args.out_dir:
-        sys.stdout.write("\n".join(render_text(r, args.max_fixes) for r in results))
+        sys.stdout.write("\n".join(render_text(r, args.max_fixes, color=_use_color()) for r in results))
 
     if args.fail_under is not None:
         failing = [r for r in results if r["score"] < args.fail_under]

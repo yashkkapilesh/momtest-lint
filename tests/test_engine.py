@@ -270,7 +270,8 @@ class CLITests(unittest.TestCase):
     def test_demo_runs_without_key(self):
         code, out, _ = cli("--demo", "-q")
         self.assertEqual(code, 0)
-        self.assertEqual(out.count("INTERVIEWER SCORE"), 3)
+        self.assertEqual(sum(1 for ln in out.splitlines() if ln.startswith("Interviewer Score  ")), 3)
+        self.assertNotIn("\x1b[", out)  # no colour when not a TTY
 
     def test_fail_under_exit_code(self):
         bad = str(DATA / "bad_pitchy_interview.txt")
