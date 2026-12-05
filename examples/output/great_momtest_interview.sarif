@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "momtest-lint",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/yashkkapilesh/momtest-lint",
+          "rules": [
+            {
+              "id": "ML001",
+              "name": "Leadingquestion",
+              "shortDescription": {
+                "text": "Leading question"
+              },
+              "fullDescription": {
+                "text": "The question embeds the answer you hope to hear (\"Don't you find X frustrating?\")."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML002",
+              "name": "Future-tensetrap",
+              "shortDescription": {
+                "text": "Future-tense trap"
+              },
+              "fullDescription": {
+                "text": "Hypotheticals and predictions (\"Would you use...\", \"If we built...\"). People are optimistic liars about the future."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML003",
+              "name": "Pitching",
+              "shortDescription": {
+                "text": "Pitching"
+              },
+              "fullDescription": {
+                "text": "The interviewer describes the solution or its features instead of learning about the problem."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML004",
+              "name": "Complimentfishing",
+              "shortDescription": {
+                "text": "Compliment fishing"
+              },
+              "fullDescription": {
+                "text": "Seeks approval (\"Do you like it?\", \"Isn't that great?\"). Compliments are not data."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML005",
+              "name": "Closedquestion",
+              "shortDescription": {
+                "text": "Closed question"
+              },
+              "fullDescription": {
+                "text": "A yes/no question where an open \"how / what / tell me about\" question would yield a story."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML006",
+              "name": "Interviewertalkratio",
+              "shortDescription": {
+                "text": "Interviewer talk ratio"
+              },
+              "fullDescription": {
+                "text": "Share of all words spoken by the interviewer. Target <= 25%; the penalty grows linearly to the cap at 60%. Long monologues are highlighted for context."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML007",
+              "name": "Stackedquestion",
+              "shortDescription": {
+                "text": "Stacked question"
+              },
+              "fullDescription": {
+                "text": "Several questions fired in one turn. The participant answers the easiest one; the rest are lost."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML008",
+              "name": "Missedfollow-up",
+              "shortDescription": {
+                "text": "Missed follow-up"
+              },
+              "fullDescription": {
+                "text": "The participant gave a strong signal (emotion, workaround, cost/time, or a specific past story) and the interviewer moved on without digging in (why / tell me more / walk me through / last time)."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "ML008",
+          "level": "warning",
+          "message": {
+            "text": "Missed follow-up: a strong signal went unexplored. (cost: \"two weeks\"); next interviewer turn #21 moved on. Try: Dig in: \"'two weeks' \u2014 what did that cost you, and what did you do about it?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "great_momtest_interview.srt"
+                },
+                "region": {
+                  "startLine": 78
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "interviewerScore": 100,
+        "grade": "A"
+      }
+    }
+  ]
+}

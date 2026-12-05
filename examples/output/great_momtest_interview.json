@@ -1,0 +1,503 @@
+{
+  "tool": "momtest-lint",
+  "version": "0.1.0",
+  "source": "great_momtest_interview.srt",
+  "format": "srt",
+  "interviewer": [
+    "Interviewer"
+  ],
+  "interviewer_detection": "label",
+  "participants": [
+    "Dana"
+  ],
+  "score": 100,
+  "grade": "A",
+  "grade_label": "Mom Test pro",
+  "scoring": {
+    "base": 100,
+    "total_penalty": 3.0,
+    "bonus": 5.0,
+    "bonus_cap": 5,
+    "talk_target_pct": 25,
+    "formula": "score = clamp(100 - sum(min(cap, per_hit * count)) + min(bonus_cap, 2 * good_questions), 0, 100); talk-ratio penalty = cap * (ratio - target) / (max - target)"
+  },
+  "hook": {
+    "leading_questions": 0,
+    "talk_ratio_pct": 18.8,
+    "future_tense_traps": 0
+  },
+  "metrics": {
+    "turns": 23,
+    "interviewer_turns": 12,
+    "participant_turns": 11,
+    "interviewer_words": 96,
+    "participant_words": 414,
+    "talk_ratio_pct": 18.8,
+    "questions": 10,
+    "open_questions": 10,
+    "good_questions": 9,
+    "avg_participant_words_per_turn": 37.6,
+    "longest_interviewer_turn_words": 11,
+    "duration_seconds": 275.5
+  },
+  "rules": [
+    {
+      "id": "ML001",
+      "name": "Leading question",
+      "description": "The question embeds the answer you hope to hear (\"Don't you find X frustrating?\").",
+      "count": 0,
+      "per_hit": 5,
+      "cap": 20,
+      "penalty": 0,
+      "display": "0"
+    },
+    {
+      "id": "ML002",
+      "name": "Future-tense trap",
+      "description": "Hypotheticals and predictions (\"Would you use...\", \"If we built...\"). People are optimistic liars about the future.",
+      "count": 0,
+      "per_hit": 4,
+      "cap": 16,
+      "penalty": 0,
+      "display": "0"
+    },
+    {
+      "id": "ML003",
+      "name": "Pitching",
+      "description": "The interviewer describes the solution or its features instead of learning about the problem.",
+      "count": 0,
+      "per_hit": 6,
+      "cap": 18,
+      "penalty": 0,
+      "display": "0"
+    },
+    {
+      "id": "ML004",
+      "name": "Compliment fishing",
+      "description": "Seeks approval (\"Do you like it?\", \"Isn't that great?\"). Compliments are not data.",
+      "count": 0,
+      "per_hit": 4,
+      "cap": 12,
+      "penalty": 0,
+      "display": "0"
+    },
+    {
+      "id": "ML005",
+      "name": "Closed question",
+      "description": "A yes/no question where an open \"how / what / tell me about\" question would yield a story.",
+      "count": 0,
+      "per_hit": 2,
+      "cap": 8,
+      "penalty": 0,
+      "display": "0"
+    },
+    {
+      "id": "ML006",
+      "name": "Interviewer talk ratio",
+      "description": "Share of all words spoken by the interviewer. Target <= 25%; the penalty grows linearly to the cap at 60%. Long monologues are highlighted for context.",
+      "count": 0,
+      "per_hit": 0,
+      "cap": 15,
+      "penalty": 0.0,
+      "display": "18.8%"
+    },
+    {
+      "id": "ML007",
+      "name": "Stacked question",
+      "description": "Several questions fired in one turn. The participant answers the easiest one; the rest are lost.",
+      "count": 0,
+      "per_hit": 3,
+      "cap": 9,
+      "penalty": 0,
+      "display": "0"
+    },
+    {
+      "id": "ML008",
+      "name": "Missed follow-up",
+      "description": "The participant gave a strong signal (emotion, workaround, cost/time, or a specific past story) and the interviewer moved on without digging in (why / tell me more / walk me through / last time).",
+      "count": 1,
+      "per_hit": 3,
+      "cap": 15,
+      "penalty": 3,
+      "display": "1"
+    }
+  ],
+  "good_behaviours": [
+    {
+      "id": "GB001",
+      "name": "Past-specific question",
+      "description": "Anchors on a real, recent event (\"the last time you...\", \"what happened\").",
+      "count": 3,
+      "per_hit": 2
+    },
+    {
+      "id": "GB002",
+      "name": "Walk-through prompt",
+      "description": "Asks them to narrate a real process step by step (\"walk me through...\").",
+      "count": 2,
+      "per_hit": 2
+    },
+    {
+      "id": "GB003",
+      "name": "Dig-deeper follow-up",
+      "description": "Follows a thread (\"why?\", \"tell me more\", \"what do you mean?\", \"for example?\").",
+      "count": 2,
+      "per_hit": 2
+    },
+    {
+      "id": "GB004",
+      "name": "Workaround / cost probe",
+      "description": "Probes current solutions, money and time (\"what have you tried?\", \"what does that cost?\").",
+      "count": 2,
+      "per_hit": 2
+    }
+  ],
+  "findings": [
+    {
+      "rule_id": "GB001",
+      "rule_name": "Past-specific question",
+      "turn_index": 2,
+      "message": "Good: asks about specific past behaviour.",
+      "suggestion": "",
+      "quote": "When was the last time you sent an invoice?",
+      "spans": [
+        [
+          0,
+          17
+        ]
+      ],
+      "kind": "good",
+      "scored": true
+    },
+    {
+      "rule_id": "GB002",
+      "rule_name": "Walk-through prompt",
+      "turn_index": 4,
+      "message": "Good: asks for a step-by-step story.",
+      "suggestion": "",
+      "quote": "Walk me through how you put that invoice together.",
+      "spans": [
+        [
+          0,
+          15
+        ]
+      ],
+      "kind": "good",
+      "scored": true
+    },
+    {
+      "rule_id": "GB003",
+      "rule_name": "Dig-deeper follow-up",
+      "turn_index": 6,
+      "message": "Good: digs deeper on what they said.",
+      "suggestion": "",
+      "quote": "Why does it take forty minutes?",
+      "spans": [
+        [
+          0,
+          3
+        ]
+      ],
+      "kind": "good",
+      "scored": true
+    },
+    {
+      "rule_id": "GB001",
+      "rule_name": "Past-specific question",
+      "turn_index": 8,
+      "message": "Good: asks about specific past behaviour.",
+      "suggestion": "",
+      "quote": "Tell me more about the last time you went over.",
+      "spans": [
+        [
+          19,
+          32
+        ]
+      ],
+      "kind": "good",
+      "scored": true
+    },
+    {
+      "rule_id": "GB004",
+      "rule_name": "Workaround / cost probe",
+      "turn_index": 12,
+      "message": "Good: probes current workaround or cost.",
+      "suggestion": "",
+      "quote": "What have you tried to fix that?",
+      "spans": [
+        [
+          0,
+          19
+        ]
+      ],
+      "kind": "good",
+      "scored": true
+    },
+    {
+      "rule_id": "GB003",
+      "rule_name": "Dig-deeper follow-up",
+      "turn_index": 14,
+      "message": "Good: digs deeper on what they said.",
+      "suggestion": "",
+      "quote": "Why did you cancel?",
+      "spans": [
+        [
+          0,
+          3
+        ]
+      ],
+      "kind": "good",
+      "scored": true
+    },
+    {
+      "rule_id": "GB001",
+      "rule_name": "Past-specific question",
+      "turn_index": 16,
+      "message": "Good: asks about specific past behaviour.",
+      "suggestion": "",
+      "quote": "What happened with that late payment?",
+      "spans": [
+        [
+          0,
+          13
+        ]
+      ],
+      "kind": "good",
+      "scored": true
+    },
+    {
+      "rule_id": "GB002",
+      "rule_name": "Walk-through prompt",
+      "turn_index": 18,
+      "message": "Good: asks for a step-by-step story.",
+      "suggestion": "",
+      "quote": "Show me how you use that spreadsheet on Fridays.",
+      "spans": [
+        [
+          0,
+          11
+        ]
+      ],
+      "kind": "good",
+      "scored": true
+    },
+    {
+      "rule_id": "ML008",
+      "rule_name": "Missed follow-up",
+      "turn_index": 19,
+      "message": "Missed follow-up: a strong signal went unexplored. (cost: \"two weeks\"); next interviewer turn #21 moved on.",
+      "suggestion": "Dig in: \"'two weeks' — what did that cost you, and what did you do about it?\"",
+      "quote": "I color it yellow when it's a week late and red at two weeks.",
+      "spans": [
+        [
+          81,
+          90
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "GB004",
+      "rule_name": "Workaround / cost probe",
+      "turn_index": 20,
+      "message": "Good: probes current workaround or cost.",
+      "suggestion": "",
+      "quote": "Who else do you know who deals with this?",
+      "spans": [
+        [
+          0,
+          8
+        ]
+      ],
+      "kind": "good",
+      "scored": true
+    }
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Thanks for joining, Dana. Tell me a bit about your work.",
+      "line": 2,
+      "start": 1.0
+    },
+    {
+      "index": 1,
+      "speaker": "Dana",
+      "role": "P",
+      "text": "I'm a freelance brand designer. Mostly logos and packaging for small food companies. I usually have four or five clients going at once.",
+      "line": 6,
+      "start": 6.5
+    },
+    {
+      "index": 2,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "When was the last time you sent an invoice?",
+      "line": 10,
+      "start": 20.5
+    },
+    {
+      "index": 3,
+      "speaker": "Dana",
+      "role": "P",
+      "text": "Last Thursday, actually. I finished a packaging project for a hot sauce brand and sent the final invoice that night. It was for the last milestone, about thirty-two hundred dollars.",
+      "line": 14,
+      "start": 25.5
+    },
+    {
+      "index": 4,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Walk me through how you put that invoice together.",
+      "line": 18,
+      "start": 44.5
+    },
+    {
+      "index": 5,
+      "speaker": "Dana",
+      "role": "P",
+      "text": "I open my old invoice template in Google Docs, duplicate it, change the client name, the date, the line items. Then I check my time-tracking app to make sure the hours match the estimate. I export it as a PDF, attach it to an email, and then I add a row to my spreadsheet so I know it's out. The whole thing takes maybe forty minutes, which is silly for one invoice.",
+      "line": 22,
+      "start": 49.5
+    },
+    {
+      "index": 6,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Why does it take forty minutes?",
+      "line": 26,
+      "start": 78.5
+    },
+    {
+      "index": 7,
+      "speaker": "Dana",
+      "role": "P",
+      "text": "Mostly the hours. My time tracker and my estimate never line up, so I have to decide what to actually bill. If I went over, do I eat it or do I charge it? That's the part I dread. I always second-guess myself.",
+      "line": 30,
+      "start": 82.5
+    },
+    {
+      "index": 8,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Tell me more about the last time you went over.",
+      "line": 34,
+      "start": 106.5
+    },
+    {
+      "index": 9,
+      "speaker": "Dana",
+      "role": "P",
+      "text": "That hot sauce project, actually. The client asked for three extra label variations. I tracked about nine extra hours. I only billed for four because I didn't want to seem nickel-and-dimey. So I basically gave away five hours of work.",
+      "line": 38,
+      "start": 111.5
+    },
+    {
+      "index": 10,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "What did that cost you?",
+      "line": 42,
+      "start": 135.5
+    },
+    {
+      "index": 11,
+      "speaker": "Dana",
+      "role": "P",
+      "text": "At my rate, around four hundred dollars. And it happens on most projects, honestly. Over a year that's real money.",
+      "line": 46,
+      "start": 139.5
+    },
+    {
+      "index": 12,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "What have you tried to fix that?",
+      "line": 50,
+      "start": 154.5
+    },
+    {
+      "index": 13,
+      "speaker": "Dana",
+      "role": "P",
+      "text": "I tried adding a change-order clause to my contract last year. It helped once, but I felt awkward enforcing it. I also tried one of those all-in-one freelancer platforms, paid for three months, then cancelled because it wanted to own my whole client relationship.",
+      "line": 54,
+      "start": 159.5
+    },
+    {
+      "index": 14,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Why did you cancel?",
+      "line": 58,
+      "start": 182.5
+    },
+    {
+      "index": 15,
+      "speaker": "Dana",
+      "role": "P",
+      "text": "It forced clients to log into a portal to see invoices. Two of my best clients complained. One of them just never logged in and paid six weeks late. That was the last straw.",
+      "line": 62,
+      "start": 186.5
+    },
+    {
+      "index": 16,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "What happened with that late payment?",
+      "line": 66,
+      "start": 204.5
+    },
+    {
+      "index": 17,
+      "speaker": "Dana",
+      "role": "P",
+      "text": "I emailed three times, then I had to call. It was embarrassing, they're a friend of a friend. I ended up covering rent with my credit card that month. Now I chase late invoices from my spreadsheet every Friday.",
+      "line": 70,
+      "start": 208.5
+    },
+    {
+      "index": 18,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Show me how you use that spreadsheet on Fridays.",
+      "line": 74,
+      "start": 230.5
+    },
+    {
+      "index": 19,
+      "speaker": "Dana",
+      "role": "P",
+      "text": "Sure. Each row is an invoice. I color it yellow when it's a week late and red at two weeks. On Friday I sort by color and write a reminder email for every red row. It's manual but at least I don't forget anyone.",
+      "line": 78,
+      "start": 234.5
+    },
+    {
+      "index": 20,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Who else do you know who deals with this?",
+      "line": 82,
+      "start": 258.5
+    },
+    {
+      "index": 21,
+      "speaker": "Dana",
+      "role": "P",
+      "text": "Pretty much every freelancer in my co-working space. We joke about it in our group chat. I can introduce you to a couple of them.",
+      "line": 86,
+      "start": 262.5
+    },
+    {
+      "index": 22,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "That would be great. Thank you, Dana, this was really helpful.",
+      "line": 90,
+      "start": 276.5
+    }
+  ]
+}

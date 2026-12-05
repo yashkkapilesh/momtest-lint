@@ -1,0 +1,66 @@
+name: "momtest-lint: Interviewer Score"
+description: "Grade customer-interview transcripts against Mom Test / JTBD rules and optionally fail below a minimum Interviewer Score."
+author: "yashkkapilesh"
+branding:
+  icon: "mic"
+  color: "purple"
+inputs:
+  path:
+    description: "Glob(s) of transcripts to grade, space-separated (e.g. 'research/**/*.vtt research/**/*.txt')."
+    required: true
+    default: "**/*.vtt **/*.srt"
+  min-score:
+    description: "Fail the job if any transcript scores below this (0-100). Empty = never fail."
+    required: false
+    default: ""
+  interviewer:
+    description: "Interviewer speaker label(s), comma-separated. Empty = auto-detect."
+    required: false
+    default: ""
+  redact:
+    description: "Redact names, emails and phone numbers in generated reports ('true'/'false')."
+    required: false
+    default: "true"
+  out-dir:
+    description: "Where to write HTML/SVG/JSON/MD/SARIF reports."
+    required: false
+    default: "momtest-reports"
+outputs:
+  lowest-score:
+    description: "Lowest Interviewer Score across all graded transcripts."
+    value: ${{ steps.lint.outputs.lowest-score }}
+runs:
+  using: "composite"
+  steps:
+    - name: Install momtest-lint
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: python3 -m pip install --quiet --disable-pip-version-check "$ACTION_PATH"
+    - name: Grade transcripts
+      id: lint
+      shell: bash
+      env:
+        ML_PATH: ${{ inputs.path }}
+        ML_MIN: ${{ inputs.min-score }}
+        ML_INTERVIEWER: ${{ inputs.interviewer }}
+        ML_REDACT: ${{ inputs.redact }}
+        ML_OUT: ${{ inputs.out-dir }}
+      run: |
+        set -euo pipefail
+        shopt -s globstar nullglob
+        files=()
+        read -r -a patterns <<< "$ML_PATH"
+        for p in "${patterns[@]}"; do for f in $p; do files+=("$f"); done; done
+        if [ ${#files[@]} -eq 0 ]; then echo "::warning::momtest-lint: no transcripts matched '$ML_PATH'"; exit 0; fi
+        args=(--out-dir "$ML_OUT" -q)
+        [ -n "$ML_INTERVIEWER" ] && args+=(--interviewer "$ML_INTERVIEWER")
+        [ "$ML_REDACT" = "true" ] && args+=(--redact)
+        momtest-lint "${files[@]}" "${args[@]}" -f json -o "$ML_OUT/summary.json"
+        for f in "$ML_OUT"/*.md; do case "$f" in *.badge.md) ;; *) cat "$f" >> "$GITHUB_STEP_SUMMARY";; esac; done
+        lowest=$(python3 -c "import json,sys; d=json.load(open(sys.argv[1])); d=d if isinstance(d,list) else [d]; print(min(r['score'] for r in d))" "$ML_OUT/summary.json")
+        echo "lowest-score=$lowest" >> "$GITHUB_OUTPUT"
+        if [ -n "$ML_MIN" ]; then
+          python3 -c "import sys; sys.exit(0 if float(sys.argv[1]) >= float(sys.argv[2]) else 1)" "$lowest" "$ML_MIN" \
+            || { echo "::error::momtest-lint: lowest Interviewer Score $lowest is below min-score $ML_MIN"; exit 1; }
+        fi

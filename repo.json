@@ -1,0 +1,6 @@
+{
+  "name": "momtest-lint",
+  "description": "Grades the interviewer, not the interview. Local, deterministic Interviewer Score for customer-interview transcripts (.vtt/.srt/.txt): flags leading questions, future-tense traps, pitching and missed follow-ups against The Mom Test, with HTML report, share card, CI gate and agent skill.",
+  "topics": ["product-management", "user-research", "customer-interviews", "mom-test", "jobs-to-be-done", "ux-research", "customer-discovery", "linter", "transcripts", "cli", "github-action", "agent-skills"],
+  "homepage": ""
+}

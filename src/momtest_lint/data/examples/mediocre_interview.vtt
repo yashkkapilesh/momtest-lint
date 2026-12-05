@@ -1,0 +1,68 @@
+WEBVTT
+NOTE Fictional example for momtest-lint: a PM interviewing a finance operations lead about expense reports.
+
+00:00:02.000 --> 00:00:09.500
+<v Priya>Thanks for making time, Sam. I'm a PM on the finance tools team and I'm trying to understand how expense reporting works at your company.
+
+00:00:10.000 --> 00:00:14.000
+<v Sam Okafor>Sure, happy to help. I run finance ops, so expenses land on my desk eventually.
+
+00:00:14.500 --> 00:00:19.000
+<v Priya>Great. Can you walk me through what happens when someone submits an expense report?
+
+00:00:19.500 --> 00:00:41.000
+<v Sam Okafor>So the employee takes photos of receipts, uploads them to our expense tool, picks a category, and it goes to their manager. Once the manager approves, it comes to my team. We check the policy, match the card transactions, and push it to the ERP. In theory it's smooth. In practice about a third of reports come back because the category is wrong or a receipt is missing.
+
+00:00:41.500 --> 00:00:46.000
+<v Priya>A third, wow. Why do you think that happens?
+
+00:00:46.500 --> 00:01:05.000
+<v Sam Okafor>Mostly people don't read the policy. And the categories in the tool don't match how people think. Is a team lunch "meals" or "team events"? Nobody knows. Last month we had a sales offsite and I personally fixed forty-two reports by hand. It took me two full days.
+
+00:01:05.500 --> 00:01:12.000
+<v Priya>Got it. Do you think an AI that auto-categorizes receipts would help with that? And would your team trust it?
+
+00:01:12.500 --> 00:01:20.000
+<v Sam Okafor>Maybe. It depends how accurate it is. We'd need an audit trail for sure.
+
+00:01:20.500 --> 00:01:26.000
+<v Priya>Makes sense. What does your team do today when a report comes back wrong?
+
+00:01:26.500 --> 00:01:44.000
+<v Sam Okafor>We send it back with a comment, and then we wait. Sometimes for weeks. People are traveling, they forget. Our month-end close slips because of it. It's honestly stressful, the controller is on me every month about the accrual.
+
+00:01:44.500 --> 00:01:52.000
+<v Priya>Okay. Are you using any other tools alongside the expense tool?
+
+00:01:52.500 --> 00:02:05.000
+<v Sam Okafor>A spreadsheet. I keep a tracker of every report that's been sent back, who owns it, and how many days it's been sitting. I chase people on Slack from that list.
+
+00:02:05.500 --> 00:02:11.000
+<v Priya>Interesting. Tell me more about that tracker. When did you start keeping it?
+
+00:02:11.500 --> 00:02:27.000
+<v Sam Okafor>About a year ago, after we missed a close because of one executive's travel expenses. Twelve thousand dollars just sitting there unapproved. After that I said never again.
+
+00:02:27.500 --> 00:02:43.000
+<v Priya>Yeah, that makes sense. We've been sketching a feature where the tool nudges people automatically on Slack and shows you a dashboard of everything that's stuck, so you wouldn't need the spreadsheet. Wouldn't that save you a lot of time?
+
+00:02:43.500 --> 00:02:49.000
+<v Sam Okafor>It could. I'd have to see it.
+
+00:02:49.500 --> 00:02:56.000
+<v Priya>How often do you look at the tracker?
+
+00:02:56.500 --> 00:03:06.000
+<v Sam Okafor>Every morning. It's the first thing I open, before email.
+
+00:03:06.500 --> 00:03:13.000
+<v Priya>Have you looked for other tools to solve this?
+
+00:03:13.500 --> 00:03:25.000
+<v Sam Okafor>We looked at two last spring. One was too expensive, the other couldn't handle our multi-entity setup. We gave up and kept the spreadsheet.
+
+00:03:25.500 --> 00:03:31.000
+<v Priya>Okay, cool. Is there anything else you want to add?
+
+00:03:31.500 --> 00:03:36.000
+<v Sam Okafor>No, I think that covers it.

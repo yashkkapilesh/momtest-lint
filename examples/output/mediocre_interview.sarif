@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "momtest-lint",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/yashkkapilesh/momtest-lint",
+          "rules": [
+            {
+              "id": "ML001",
+              "name": "Leadingquestion",
+              "shortDescription": {
+                "text": "Leading question"
+              },
+              "fullDescription": {
+                "text": "The question embeds the answer you hope to hear (\"Don't you find X frustrating?\")."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML002",
+              "name": "Future-tensetrap",
+              "shortDescription": {
+                "text": "Future-tense trap"
+              },
+              "fullDescription": {
+                "text": "Hypotheticals and predictions (\"Would you use...\", \"If we built...\"). People are optimistic liars about the future."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML003",
+              "name": "Pitching",
+              "shortDescription": {
+                "text": "Pitching"
+              },
+              "fullDescription": {
+                "text": "The interviewer describes the solution or its features instead of learning about the problem."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML004",
+              "name": "Complimentfishing",
+              "shortDescription": {
+                "text": "Compliment fishing"
+              },
+              "fullDescription": {
+                "text": "Seeks approval (\"Do you like it?\", \"Isn't that great?\"). Compliments are not data."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML005",
+              "name": "Closedquestion",
+              "shortDescription": {
+                "text": "Closed question"
+              },
+              "fullDescription": {
+                "text": "A yes/no question where an open \"how / what / tell me about\" question would yield a story."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML006",
+              "name": "Interviewertalkratio",
+              "shortDescription": {
+                "text": "Interviewer talk ratio"
+              },
+              "fullDescription": {
+                "text": "Share of all words spoken by the interviewer. Target <= 25%; the penalty grows linearly to the cap at 60%. Long monologues are highlighted for context."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML007",
+              "name": "Stackedquestion",
+              "shortDescription": {
+                "text": "Stacked question"
+              },
+              "fullDescription": {
+                "text": "Several questions fired in one turn. The participant answers the easiest one; the rest are lost."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML008",
+              "name": "Missedfollow-up",
+              "shortDescription": {
+                "text": "Missed follow-up"
+              },
+              "fullDescription": {
+                "text": "The participant gave a strong signal (emotion, workaround, cost/time, or a specific past story) and the interviewer moved on without digging in (why / tell me more / walk me through / last time)."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "ML008",
+          "level": "warning",
+          "message": {
+            "text": "Missed follow-up: a strong signal went unexplored. (workaround: \"by hand\"); next interviewer turn #7 moved on. Try: Dig in: \"You mentioned 'by hand'. Walk me through exactly how you do that.\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mediocre_interview.vtt"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML002",
+          "level": "warning",
+          "message": {
+            "text": "Future-tense trap: asks for a prediction, not past behaviour. Try: Swap the prediction for a story: \"Tell me about the last time this happened. What did you do?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mediocre_interview.vtt"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML002",
+          "level": "warning",
+          "message": {
+            "text": "Future-tense trap: asks for a prediction, not past behaviour. Try: Swap the prediction for a story: \"Tell me about the last time this happened. What did you do?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mediocre_interview.vtt"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML007",
+          "level": "warning",
+          "message": {
+            "text": "2 questions in one turn. Try: Ask one at a time. Start with: \"Do you think an AI that auto-categorizes receipts would help with that?\" and wait."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mediocre_interview.vtt"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML008",
+          "level": "warning",
+          "message": {
+            "text": "Missed follow-up: a strong signal went unexplored. (emotion: \"stressful\"); next interviewer turn #11 moved on. Try: Dig in: \"You said 'stressful'. Why? Tell me about the last time that happened.\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mediocre_interview.vtt"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML005",
+          "level": "warning",
+          "message": {
+            "text": "Closed question: invites a yes/no instead of a story. Try: Open it up: start with \"how\", \"what\" or \"tell me about\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mediocre_interview.vtt"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML008",
+          "level": "warning",
+          "message": {
+            "text": "Missed follow-up: a strong signal went unexplored. (cost: \"thousand dollars\"); next interviewer turn #15 moved on. Try: Dig in: \"'thousand dollars' \u2014 what did that cost you, and what did you do about it?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mediocre_interview.vtt"
+                },
+                "region": {
+                  "startLine": 43
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML001",
+          "level": "warning",
+          "message": {
+            "text": "Leading question: the wording suggests the answer. Try: Remove the embedded answer: \"How did that go the last time it came up?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mediocre_interview.vtt"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML003",
+          "level": "warning",
+          "message": {
+            "text": "Pitching: describing your solution biases every answer that follows. Try: Park the pitch until the end. Ask instead: \"How are you handling this today?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mediocre_interview.vtt"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML008",
+          "level": "warning",
+          "message": {
+            "text": "Missed follow-up: a strong signal went unexplored. (workaround: \"gave up\"); next interviewer turn #21 moved on. Try: Dig in: \"You mentioned 'gave up'. Walk me through exactly how you do that.\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mediocre_interview.vtt"
+                },
+                "region": {
+                  "startLine": 61
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML005",
+          "level": "warning",
+          "message": {
+            "text": "Closed question: invites a yes/no instead of a story. Try: Open it up: start with \"how\", \"what\" or \"tell me about\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mediocre_interview.vtt"
+                },
+                "region": {
+                  "startLine": 64
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "interviewerScore": 62,
+        "grade": "C"
+      }
+    }
+  ]
+}

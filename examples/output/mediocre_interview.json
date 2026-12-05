@@ -1,0 +1,607 @@
+{
+  "tool": "momtest-lint",
+  "version": "0.1.0",
+  "source": "mediocre_interview.vtt",
+  "format": "vtt",
+  "interviewer": [
+    "Priya"
+  ],
+  "interviewer_detection": "most-questions",
+  "participants": [
+    "Sam Okafor"
+  ],
+  "score": 62,
+  "grade": "C",
+  "grade_label": "Some bias creeping in",
+  "scoring": {
+    "base": 100,
+    "total_penalty": 43.3,
+    "bonus": 5.0,
+    "bonus_cap": 5,
+    "talk_target_pct": 25,
+    "formula": "score = clamp(100 - sum(min(cap, per_hit * count)) + min(bonus_cap, 2 * good_questions), 0, 100); talk-ratio penalty = cap * (ratio - target) / (max - target)"
+  },
+  "hook": {
+    "leading_questions": 1,
+    "talk_ratio_pct": 37.4,
+    "future_tense_traps": 2
+  },
+  "metrics": {
+    "turns": 22,
+    "interviewer_turns": 11,
+    "participant_turns": 11,
+    "interviewer_words": 173,
+    "participant_words": 290,
+    "talk_ratio_pct": 37.4,
+    "questions": 12,
+    "open_questions": 10,
+    "good_questions": 4,
+    "avg_participant_words_per_turn": 26.4,
+    "longest_interviewer_turn_words": 40,
+    "duration_seconds": 209.5
+  },
+  "rules": [
+    {
+      "id": "ML001",
+      "name": "Leading question",
+      "description": "The question embeds the answer you hope to hear (\"Don't you find X frustrating?\").",
+      "count": 1,
+      "per_hit": 5,
+      "cap": 20,
+      "penalty": 5,
+      "display": "1"
+    },
+    {
+      "id": "ML002",
+      "name": "Future-tense trap",
+      "description": "Hypotheticals and predictions (\"Would you use...\", \"If we built...\"). People are optimistic liars about the future.",
+      "count": 2,
+      "per_hit": 4,
+      "cap": 16,
+      "penalty": 8,
+      "display": "2"
+    },
+    {
+      "id": "ML003",
+      "name": "Pitching",
+      "description": "The interviewer describes the solution or its features instead of learning about the problem.",
+      "count": 1,
+      "per_hit": 6,
+      "cap": 18,
+      "penalty": 6,
+      "display": "1"
+    },
+    {
+      "id": "ML004",
+      "name": "Compliment fishing",
+      "description": "Seeks approval (\"Do you like it?\", \"Isn't that great?\"). Compliments are not data.",
+      "count": 0,
+      "per_hit": 4,
+      "cap": 12,
+      "penalty": 0,
+      "display": "0"
+    },
+    {
+      "id": "ML005",
+      "name": "Closed question",
+      "description": "A yes/no question where an open \"how / what / tell me about\" question would yield a story.",
+      "count": 2,
+      "per_hit": 2,
+      "cap": 8,
+      "penalty": 4,
+      "display": "2"
+    },
+    {
+      "id": "ML006",
+      "name": "Interviewer talk ratio",
+      "description": "Share of all words spoken by the interviewer. Target <= 25%; the penalty grows linearly to the cap at 60%. Long monologues are highlighted for context.",
+      "count": 0,
+      "per_hit": 0,
+      "cap": 15,
+      "penalty": 5.3,
+      "display": "37.4%"
+    },
+    {
+      "id": "ML007",
+      "name": "Stacked question",
+      "description": "Several questions fired in one turn. The participant answers the easiest one; the rest are lost.",
+      "count": 1,
+      "per_hit": 3,
+      "cap": 9,
+      "penalty": 3,
+      "display": "1"
+    },
+    {
+      "id": "ML008",
+      "name": "Missed follow-up",
+      "description": "The participant gave a strong signal (emotion, workaround, cost/time, or a specific past story) and the interviewer moved on without digging in (why / tell me more / walk me through / last time).",
+      "count": 4,
+      "per_hit": 3,
+      "cap": 15,
+      "penalty": 12,
+      "display": "4"
+    }
+  ],
+  "good_behaviours": [
+    {
+      "id": "GB001",
+      "name": "Past-specific question",
+      "description": "Anchors on a real, recent event (\"the last time you...\", \"what happened\").",
+      "count": 0,
+      "per_hit": 2
+    },
+    {
+      "id": "GB002",
+      "name": "Walk-through prompt",
+      "description": "Asks them to narrate a real process step by step (\"walk me through...\").",
+      "count": 1,
+      "per_hit": 2
+    },
+    {
+      "id": "GB003",
+      "name": "Dig-deeper follow-up",
+      "description": "Follows a thread (\"why?\", \"tell me more\", \"what do you mean?\", \"for example?\").",
+      "count": 2,
+      "per_hit": 2
+    },
+    {
+      "id": "GB004",
+      "name": "Workaround / cost probe",
+      "description": "Probes current solutions, money and time (\"what have you tried?\", \"what does that cost?\").",
+      "count": 1,
+      "per_hit": 2
+    }
+  ],
+  "findings": [
+    {
+      "rule_id": "GB002",
+      "rule_name": "Walk-through prompt",
+      "turn_index": 2,
+      "message": "Good: asks for a step-by-step story.",
+      "suggestion": "",
+      "quote": "Can you walk me through what happens when someone submits an expense report?",
+      "spans": [
+        [
+          15,
+          30
+        ]
+      ],
+      "kind": "good",
+      "scored": true
+    },
+    {
+      "rule_id": "GB003",
+      "rule_name": "Dig-deeper follow-up",
+      "turn_index": 4,
+      "message": "Good: digs deeper on what they said.",
+      "suggestion": "",
+      "quote": "Why do you think that happens?",
+      "spans": [
+        [
+          14,
+          17
+        ]
+      ],
+      "kind": "good",
+      "scored": true
+    },
+    {
+      "rule_id": "ML008",
+      "rule_name": "Missed follow-up",
+      "turn_index": 5,
+      "message": "Missed follow-up: a strong signal went unexplored. (workaround: \"by hand\"); next interviewer turn #7 moved on.",
+      "suggestion": "Dig in: \"You mentioned 'by hand'. Walk me through exactly how you do that.\"",
+      "quote": "Last month we had a sales offsite and I personally fixed forty-two reports by hand.",
+      "spans": [
+        [
+          154,
+          164
+        ],
+        [
+          229,
+          236
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML002",
+      "rule_name": "Future-tense trap",
+      "turn_index": 6,
+      "message": "Future-tense trap: asks for a prediction, not past behaviour.",
+      "suggestion": "Swap the prediction for a story: \"Tell me about the last time this happened. What did you do?\"",
+      "quote": "Do you think an AI that auto-categorizes receipts would help with that?",
+      "spans": [
+        [
+          8,
+          63
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML002",
+      "rule_name": "Future-tense trap",
+      "turn_index": 6,
+      "message": "Future-tense trap: asks for a prediction, not past behaviour.",
+      "suggestion": "Swap the prediction for a story: \"Tell me about the last time this happened. What did you do?\"",
+      "quote": "And would your team trust it?",
+      "spans": [
+        [
+          84,
+          93
+        ],
+        [
+          84,
+          99
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML007",
+      "rule_name": "Stacked question",
+      "turn_index": 6,
+      "message": "2 questions in one turn.",
+      "suggestion": "Ask one at a time. Start with: \"Do you think an AI that auto-categorizes receipts would help with that?\" and wait.",
+      "quote": "Do you think an AI that auto-categorizes receipts would help with that? And would your team trust it?",
+      "spans": [
+        [
+          8,
+          79
+        ],
+        [
+          80,
+          109
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML008",
+      "rule_name": "Missed follow-up",
+      "turn_index": 9,
+      "message": "Missed follow-up: a strong signal went unexplored. (emotion: \"stressful\"); next interviewer turn #11 moved on.",
+      "suggestion": "Dig in: \"You said 'stressful'. Why? Tell me about the last time that happened.\"",
+      "quote": "It's honestly stressful, the controller is on me every month about the accrual.",
+      "spans": [
+        [
+          161,
+          170
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML005",
+      "rule_name": "Closed question",
+      "turn_index": 10,
+      "message": "Closed question: invites a yes/no instead of a story.",
+      "suggestion": "Open it up: start with \"how\", \"what\" or \"tell me about\".",
+      "quote": "Are you using any other tools alongside the expense tool?",
+      "spans": [
+        [
+          6,
+          9
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "GB003",
+      "rule_name": "Dig-deeper follow-up",
+      "turn_index": 12,
+      "message": "Good: digs deeper on what they said.",
+      "suggestion": "",
+      "quote": "Tell me more about that tracker.",
+      "spans": [
+        [
+          13,
+          25
+        ]
+      ],
+      "kind": "good",
+      "scored": true
+    },
+    {
+      "rule_id": "ML008",
+      "rule_name": "Missed follow-up",
+      "turn_index": 13,
+      "message": "Missed follow-up: a strong signal went unexplored. (cost: \"thousand dollars\"); next interviewer turn #15 moved on.",
+      "suggestion": "Dig in: \"'thousand dollars' — what did that cost you, and what did you do about it?\"",
+      "quote": "Twelve thousand dollars just sitting there unapproved.",
+      "spans": [
+        [
+          6,
+          16
+        ],
+        [
+          93,
+          109
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML001",
+      "rule_name": "Leading question",
+      "turn_index": 14,
+      "message": "Leading question: the wording suggests the answer.",
+      "suggestion": "Remove the embedded answer: \"How did that go the last time it came up?\"",
+      "quote": "Wouldn't that save you a lot of time?",
+      "spans": [
+        [
+          199,
+          212
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML003",
+      "rule_name": "Pitching",
+      "turn_index": 14,
+      "message": "Pitching: describing your solution biases every answer that follows.",
+      "suggestion": "Park the pitch until the end. Ask instead: \"How are you handling this today?\"",
+      "quote": "We've been sketching a feature where the tool nudges people automatically on Slack and shows you a dashboard of everything that's stuck, so you wouldn't need the spreadsheet. Wouldn't that save you a…",
+      "spans": [
+        [
+          24,
+          46
+        ],
+        [
+          45,
+          60
+        ],
+        [
+          161,
+          181
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "GB004",
+      "rule_name": "Workaround / cost probe",
+      "turn_index": 18,
+      "message": "Good: probes current workaround or cost.",
+      "suggestion": "",
+      "quote": "Have you looked for other tools to solve this?",
+      "spans": [
+        [
+          0,
+          19
+        ]
+      ],
+      "kind": "good",
+      "scored": true
+    },
+    {
+      "rule_id": "ML008",
+      "rule_name": "Missed follow-up",
+      "turn_index": 19,
+      "message": "Missed follow-up: a strong signal went unexplored. (workaround: \"gave up\"); next interviewer turn #21 moved on.",
+      "suggestion": "Dig in: \"You mentioned 'gave up'. Walk me through exactly how you do that.\"",
+      "quote": "We gave up and kept the spreadsheet.",
+      "spans": [
+        [
+          17,
+          28
+        ],
+        [
+          106,
+          113
+        ],
+        [
+          127,
+          138
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML005",
+      "rule_name": "Closed question",
+      "turn_index": 20,
+      "message": "Closed question: invites a yes/no instead of a story.",
+      "suggestion": "Open it up: start with \"how\", \"what\" or \"tell me about\".",
+      "quote": "Is there anything else you want to add?",
+      "spans": [
+        [
+          12,
+          14
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    }
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "Priya",
+      "role": "I",
+      "text": "Thanks for making time, Sam. I'm a PM on the finance tools team and I'm trying to understand how expense reporting works at your company.",
+      "line": 4,
+      "start": 2.0
+    },
+    {
+      "index": 1,
+      "speaker": "Sam Okafor",
+      "role": "P",
+      "text": "Sure, happy to help. I run finance ops, so expenses land on my desk eventually.",
+      "line": 7,
+      "start": 10.0
+    },
+    {
+      "index": 2,
+      "speaker": "Priya",
+      "role": "I",
+      "text": "Great. Can you walk me through what happens when someone submits an expense report?",
+      "line": 10,
+      "start": 14.5
+    },
+    {
+      "index": 3,
+      "speaker": "Sam Okafor",
+      "role": "P",
+      "text": "So the employee takes photos of receipts, uploads them to our expense tool, picks a category, and it goes to their manager. Once the manager approves, it comes to my team. We check the policy, match the card transactions, and push it to the ERP. In theory it's smooth. In practice about a third of reports come back because the category is wrong or a receipt is missing.",
+      "line": 13,
+      "start": 19.5
+    },
+    {
+      "index": 4,
+      "speaker": "Priya",
+      "role": "I",
+      "text": "A third, wow. Why do you think that happens?",
+      "line": 16,
+      "start": 41.5
+    },
+    {
+      "index": 5,
+      "speaker": "Sam Okafor",
+      "role": "P",
+      "text": "Mostly people don't read the policy. And the categories in the tool don't match how people think. Is a team lunch \"meals\" or \"team events\"? Nobody knows. Last month we had a sales offsite and I personally fixed forty-two reports by hand. It took me two full days.",
+      "line": 19,
+      "start": 46.5
+    },
+    {
+      "index": 6,
+      "speaker": "Priya",
+      "role": "I",
+      "text": "Got it. Do you think an AI that auto-categorizes receipts would help with that? And would your team trust it?",
+      "line": 22,
+      "start": 65.5
+    },
+    {
+      "index": 7,
+      "speaker": "Sam Okafor",
+      "role": "P",
+      "text": "Maybe. It depends how accurate it is. We'd need an audit trail for sure.",
+      "line": 25,
+      "start": 72.5
+    },
+    {
+      "index": 8,
+      "speaker": "Priya",
+      "role": "I",
+      "text": "Makes sense. What does your team do today when a report comes back wrong?",
+      "line": 28,
+      "start": 80.5
+    },
+    {
+      "index": 9,
+      "speaker": "Sam Okafor",
+      "role": "P",
+      "text": "We send it back with a comment, and then we wait. Sometimes for weeks. People are traveling, they forget. Our month-end close slips because of it. It's honestly stressful, the controller is on me every month about the accrual.",
+      "line": 31,
+      "start": 86.5
+    },
+    {
+      "index": 10,
+      "speaker": "Priya",
+      "role": "I",
+      "text": "Okay. Are you using any other tools alongside the expense tool?",
+      "line": 34,
+      "start": 104.5
+    },
+    {
+      "index": 11,
+      "speaker": "Sam Okafor",
+      "role": "P",
+      "text": "A spreadsheet. I keep a tracker of every report that's been sent back, who owns it, and how many days it's been sitting. I chase people on Slack from that list.",
+      "line": 37,
+      "start": 112.5
+    },
+    {
+      "index": 12,
+      "speaker": "Priya",
+      "role": "I",
+      "text": "Interesting. Tell me more about that tracker. When did you start keeping it?",
+      "line": 40,
+      "start": 125.5
+    },
+    {
+      "index": 13,
+      "speaker": "Sam Okafor",
+      "role": "P",
+      "text": "About a year ago, after we missed a close because of one executive's travel expenses. Twelve thousand dollars just sitting there unapproved. After that I said never again.",
+      "line": 43,
+      "start": 131.5
+    },
+    {
+      "index": 14,
+      "speaker": "Priya",
+      "role": "I",
+      "text": "Yeah, that makes sense. We've been sketching a feature where the tool nudges people automatically on Slack and shows you a dashboard of everything that's stuck, so you wouldn't need the spreadsheet. Wouldn't that save you a lot of time?",
+      "line": 46,
+      "start": 147.5
+    },
+    {
+      "index": 15,
+      "speaker": "Sam Okafor",
+      "role": "P",
+      "text": "It could. I'd have to see it.",
+      "line": 49,
+      "start": 163.5
+    },
+    {
+      "index": 16,
+      "speaker": "Priya",
+      "role": "I",
+      "text": "How often do you look at the tracker?",
+      "line": 52,
+      "start": 169.5
+    },
+    {
+      "index": 17,
+      "speaker": "Sam Okafor",
+      "role": "P",
+      "text": "Every morning. It's the first thing I open, before email.",
+      "line": 55,
+      "start": 176.5
+    },
+    {
+      "index": 18,
+      "speaker": "Priya",
+      "role": "I",
+      "text": "Have you looked for other tools to solve this?",
+      "line": 58,
+      "start": 186.5
+    },
+    {
+      "index": 19,
+      "speaker": "Sam Okafor",
+      "role": "P",
+      "text": "We looked at two last spring. One was too expensive, the other couldn't handle our multi-entity setup. We gave up and kept the spreadsheet.",
+      "line": 61,
+      "start": 193.5
+    },
+    {
+      "index": 20,
+      "speaker": "Priya",
+      "role": "I",
+      "text": "Okay, cool. Is there anything else you want to add?",
+      "line": 64,
+      "start": 205.5
+    },
+    {
+      "index": 21,
+      "speaker": "Sam Okafor",
+      "role": "P",
+      "text": "No, I think that covers it.",
+      "line": 67,
+      "start": 211.5
+    }
+  ]
+}

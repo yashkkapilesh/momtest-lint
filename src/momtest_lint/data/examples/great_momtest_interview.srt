@@ -1,0 +1,91 @@
+1
+00:00:01,000 --> 00:00:06,000
+Interviewer: Thanks for joining, Dana. Tell me a bit about your work.
+
+2
+00:00:06,500 --> 00:00:20,000
+Dana: I'm a freelance brand designer. Mostly logos and packaging for small food companies. I usually have four or five clients going at once.
+
+3
+00:00:20,500 --> 00:00:25,000
+Interviewer: When was the last time you sent an invoice?
+
+4
+00:00:25,500 --> 00:00:44,000
+Dana: Last Thursday, actually. I finished a packaging project for a hot sauce brand and sent the final invoice that night. It was for the last milestone, about thirty-two hundred dollars.
+
+5
+00:00:44,500 --> 00:00:49,000
+Interviewer: Walk me through how you put that invoice together.
+
+6
+00:00:49,500 --> 00:01:18,000
+Dana: I open my old invoice template in Google Docs, duplicate it, change the client name, the date, the line items. Then I check my time-tracking app to make sure the hours match the estimate. I export it as a PDF, attach it to an email, and then I add a row to my spreadsheet so I know it's out. The whole thing takes maybe forty minutes, which is silly for one invoice.
+
+7
+00:01:18,500 --> 00:01:22,000
+Interviewer: Why does it take forty minutes?
+
+8
+00:01:22,500 --> 00:01:46,000
+Dana: Mostly the hours. My time tracker and my estimate never line up, so I have to decide what to actually bill. If I went over, do I eat it or do I charge it? That's the part I dread. I always second-guess myself.
+
+9
+00:01:46,500 --> 00:01:51,000
+Interviewer: Tell me more about the last time you went over.
+
+10
+00:01:51,500 --> 00:02:15,000
+Dana: That hot sauce project, actually. The client asked for three extra label variations. I tracked about nine extra hours. I only billed for four because I didn't want to seem nickel-and-dimey. So I basically gave away five hours of work.
+
+11
+00:02:15,500 --> 00:02:19,000
+Interviewer: What did that cost you?
+
+12
+00:02:19,500 --> 00:02:34,000
+Dana: At my rate, around four hundred dollars. And it happens on most projects, honestly. Over a year that's real money.
+
+13
+00:02:34,500 --> 00:02:39,000
+Interviewer: What have you tried to fix that?
+
+14
+00:02:39,500 --> 00:03:02,000
+Dana: I tried adding a change-order clause to my contract last year. It helped once, but I felt awkward enforcing it. I also tried one of those all-in-one freelancer platforms, paid for three months, then cancelled because it wanted to own my whole client relationship.
+
+15
+00:03:02,500 --> 00:03:06,000
+Interviewer: Why did you cancel?
+
+16
+00:03:06,500 --> 00:03:24,000
+Dana: It forced clients to log into a portal to see invoices. Two of my best clients complained. One of them just never logged in and paid six weeks late. That was the last straw.
+
+17
+00:03:24,500 --> 00:03:28,000
+Interviewer: What happened with that late payment?
+
+18
+00:03:28,500 --> 00:03:50,000
+Dana: I emailed three times, then I had to call. It was embarrassing, they're a friend of a friend. I ended up covering rent with my credit card that month. Now I chase late invoices from my spreadsheet every Friday.
+
+19
+00:03:50,500 --> 00:03:54,000
+Interviewer: Show me how you use that spreadsheet on Fridays.
+
+20
+00:03:54,500 --> 00:04:18,000
+Dana: Sure. Each row is an invoice. I color it yellow when it's a week late and red at two weeks. On Friday I sort by color and write a reminder email for every red row. It's manual but at least I don't forget anyone.
+
+21
+00:04:18,500 --> 00:04:22,000
+Interviewer: Who else do you know who deals with this?
+
+22
+00:04:22,500 --> 00:04:36,000
+Dana: Pretty much every freelancer in my co-working space. We joke about it in our group chat. I can introduce you to a couple of them.
+
+23
+00:04:36,500 --> 00:04:40,000
+Interviewer: That would be great. Thank you, Dana, this was really helpful.

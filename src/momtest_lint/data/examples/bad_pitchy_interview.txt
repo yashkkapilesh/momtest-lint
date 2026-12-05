@@ -1,0 +1,32 @@
+Customer interview - restaurant staff scheduling
+Recorded 2026-11-14. Fictional example for momtest-lint.
+
+[00:00:04] Jordan: Thanks so much for doing this, Maria! So before we start, let me tell you a little bit about what we're building. It's called ShiftPal. Our app lets restaurant managers build the whole weekly schedule in about five minutes. It automatically matches shifts to staff availability, it syncs with your POS, and the killer feature is one-click shift swaps, so staff can trade shifts with each other without texting you at midnight. We're launching a free trial next month and pricing starts at forty nine dollars per month per location.
+[00:01:02] Maria: Okay, sounds interesting.
+[00:01:05] Jordan: Scheduling is a huge pain for restaurant managers, right?
+[00:01:09] Maria: Yeah, it's not my favorite part of the week. Honestly last Sunday I spent like four hours on it because two of my servers quit on the same day and I had to redo everything in my spreadsheet.
+[00:01:25] Jordan: Totally. Do you like the idea of having an app do it for you?
+[00:01:29] Maria: I mean, sure, if it actually works.
+[00:01:32] Jordan: It does! Imagine an app that just builds the schedule for you while you sleep. Would you use something like that? And would your staff use it too?
+[00:01:41] Maria: I'd probably try it. My staff are mostly college kids so they're on their phones anyway.
+[00:01:47] Jordan: Exactly. Isn't that great? They could swap shifts right from their phone.
+[00:01:52] Maria: That would be nice. The texting thing drives me crazy. I get texts at like one in the morning, can you cover for me, can Jake take my Saturday, and I'm the one who has to sort it out.
+[00:02:06] Jordan: Yeah. So with our app the swap gets approved automatically if the person is qualified for that station. We also built a labor cost dashboard that shows you overtime before it happens. How much would you pay for something like that?
+[00:02:18] Maria: I don't know. Maybe thirty bucks a month? I'd have to ask the owner.
+[00:02:23] Jordan: Don't you think it's worth more than that if it saves you four hours a week?
+[00:02:28] Maria: I guess, when you put it that way.
+[00:02:31] Jordan: Would you pay forty nine?
+[00:02:33] Maria: Probably, yeah.
+[00:02:35] Jordan: Awesome. Do you use any scheduling software today?
+[00:02:38] Maria: We tried one of those apps last year but we cancelled after two months. It was a whole thing.
+[00:02:45] Jordan: Got it. Our onboarding is way simpler, we do the setup for you. If we built a feature that predicts how busy you'll be from the weather, would that be useful?
+[00:02:55] Maria: Sure, I think so.
+[00:02:57] Jordan: And you'd recommend it to other managers, right?
+[00:03:00] Maria: If it works, yeah, I know a few people.
+[00:03:03] Jordan: Amazing. Is overtime a big problem for you? Do you track it?
+[00:03:07] Maria: Sometimes. The owner yells at me about it at the end of the month. Last month we were almost two thousand dollars over on labor and I had to explain it in a meeting.
+[00:03:20] Jordan: That's exactly what the dashboard fixes. You'd get an alert before anyone goes over forty hours. Pretty cool, right?
+[00:03:27] Maria: Yeah, that's cool.
+[00:03:29] Jordan: Will you sign up for the beta when it opens?
+[00:03:32] Maria: Sure, send me the link. My email is maria.lopez@example.com or just text me at (415) 555-0142.
+[00:03:40] Jordan: Perfect. Thanks so much, this was super validating!

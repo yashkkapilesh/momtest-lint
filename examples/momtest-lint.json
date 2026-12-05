@@ -1,0 +1,11 @@
+{
+  "talk_target": 0.30,
+  "talk_max": 0.65,
+  "monologue_words": 80,
+  "good_cap": 5,
+  "weights": {
+    "ML005": { "per_hit": 1, "cap": 5 },
+    "ML003": { "per_hit": 8, "cap": 24 }
+  },
+  "disable": []
+}

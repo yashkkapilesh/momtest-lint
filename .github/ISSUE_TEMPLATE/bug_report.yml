@@ -1,0 +1,30 @@
+name: Bug report
+description: Something is broken, or a rule fired (or didn't) when it shouldn't have
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command you ran and the output. Please redact real customer data (try --redact).
+    validations:
+      required: true
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Minimal transcript snippet
+      description: A few anonymised lines that reproduce the problem.
+      render: text
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `momtest-lint --version` and `python --version`
+    validations:
+      required: true

@@ -1,0 +1,586 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "momtest-lint",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/yashkkapilesh/momtest-lint",
+          "rules": [
+            {
+              "id": "ML001",
+              "name": "Leadingquestion",
+              "shortDescription": {
+                "text": "Leading question"
+              },
+              "fullDescription": {
+                "text": "The question embeds the answer you hope to hear (\"Don't you find X frustrating?\")."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML002",
+              "name": "Future-tensetrap",
+              "shortDescription": {
+                "text": "Future-tense trap"
+              },
+              "fullDescription": {
+                "text": "Hypotheticals and predictions (\"Would you use...\", \"If we built...\"). People are optimistic liars about the future."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML003",
+              "name": "Pitching",
+              "shortDescription": {
+                "text": "Pitching"
+              },
+              "fullDescription": {
+                "text": "The interviewer describes the solution or its features instead of learning about the problem."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML004",
+              "name": "Complimentfishing",
+              "shortDescription": {
+                "text": "Compliment fishing"
+              },
+              "fullDescription": {
+                "text": "Seeks approval (\"Do you like it?\", \"Isn't that great?\"). Compliments are not data."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML005",
+              "name": "Closedquestion",
+              "shortDescription": {
+                "text": "Closed question"
+              },
+              "fullDescription": {
+                "text": "A yes/no question where an open \"how / what / tell me about\" question would yield a story."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML006",
+              "name": "Interviewertalkratio",
+              "shortDescription": {
+                "text": "Interviewer talk ratio"
+              },
+              "fullDescription": {
+                "text": "Share of all words spoken by the interviewer. Target <= 25%; the penalty grows linearly to the cap at 60%. Long monologues are highlighted for context."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML007",
+              "name": "Stackedquestion",
+              "shortDescription": {
+                "text": "Stacked question"
+              },
+              "fullDescription": {
+                "text": "Several questions fired in one turn. The participant answers the easiest one; the rest are lost."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            },
+            {
+              "id": "ML008",
+              "name": "Missedfollow-up",
+              "shortDescription": {
+                "text": "Missed follow-up"
+              },
+              "fullDescription": {
+                "text": "The participant gave a strong signal (emotion, workaround, cost/time, or a specific past story) and the interviewer moved on without digging in (why / tell me more / walk me through / last time)."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/momtest-lint#how-scoring-works"
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "ML003",
+          "level": "warning",
+          "message": {
+            "text": "Pitching: describing your solution biases every answer that follows. Try: Park the pitch until the end. Ask instead: \"How are you handling this today?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML006",
+          "level": "note",
+          "message": {
+            "text": "Monologue: 90 words in one interviewer turn. Try: Cut this to one short question and let them talk. Silence is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML001",
+          "level": "warning",
+          "message": {
+            "text": "Leading question: the wording suggests the answer. Try: Ask neutrally: \"What was the hardest part the last time you did that?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML008",
+          "level": "warning",
+          "message": {
+            "text": "Missed follow-up: a strong signal went unexplored. (cost: \"four hours\"); next interviewer turn #5 moved on. Try: Dig in: \"'four hours' \u2014 what did that cost you, and what did you do about it?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML004",
+          "level": "warning",
+          "message": {
+            "text": "Approval fishing: compliments feel good but carry no evidence. Try: Skip the approval check. Ask what they already did: \"What have you tried so far to fix this?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML002",
+          "level": "warning",
+          "message": {
+            "text": "Future-tense trap: asks for a prediction, not past behaviour. Try: Ask about the past: \"When did you last try to solve this? What did you use?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML002",
+          "level": "warning",
+          "message": {
+            "text": "Future-tense trap: asks for a prediction, not past behaviour. Try: Ask about the past: \"When did you last try to solve this? What did you use?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML003",
+          "level": "warning",
+          "message": {
+            "text": "Pitching: describing your solution biases every answer that follows. Try: Park the pitch until the end. Ask instead: \"How are you handling this today?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML007",
+          "level": "warning",
+          "message": {
+            "text": "2 questions in one turn. Try: Ask one at a time. Start with: \"Would you use something like that?\" and wait."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML004",
+          "level": "warning",
+          "message": {
+            "text": "Approval fishing: compliments feel good but carry no evidence. Try: Skip the approval check. Ask what they already did: \"What have you tried so far to fix this?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML002",
+          "level": "warning",
+          "message": {
+            "text": "Future-tense trap: asks for a prediction, not past behaviour. Try: Ask about real spend: \"What are you paying to deal with this today? What did you try before?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML003",
+          "level": "warning",
+          "message": {
+            "text": "Pitching: describing your solution biases every answer that follows. Try: Park the pitch until the end. Ask instead: \"How are you handling this today?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML001",
+          "level": "warning",
+          "message": {
+            "text": "Leading question: the wording suggests the answer. Try: Remove the embedded answer: \"How did that go the last time it came up?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML002",
+          "level": "warning",
+          "message": {
+            "text": "Future-tense trap: asks for a prediction, not past behaviour. Try: Ask about real spend: \"What are you paying to deal with this today? What did you try before?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML005",
+          "level": "warning",
+          "message": {
+            "text": "Closed question: invites a yes/no instead of a story. Try: Open it up: \"How do you use any scheduling software today?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML008",
+          "level": "warning",
+          "message": {
+            "text": "Missed follow-up: a strong signal went unexplored. (workaround: \"cancelled\"); next interviewer turn #19 moved on. Try: Dig in: \"You mentioned 'cancelled'. Walk me through exactly how you do that.\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML003",
+          "level": "warning",
+          "message": {
+            "text": "Pitching: describing your solution biases every answer that follows. Try: Park the pitch until the end. Ask instead: \"How are you handling this today?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML004",
+          "level": "warning",
+          "message": {
+            "text": "Approval fishing: compliments feel good but carry no evidence. Try: Skip the approval check. Ask what they already did: \"What have you tried so far to fix this?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML001",
+          "level": "warning",
+          "message": {
+            "text": "Leading question: the wording suggests the answer. Try: Remove the embedded answer: \"How did that go the last time it came up?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML005",
+          "level": "warning",
+          "message": {
+            "text": "Closed question: invites a yes/no instead of a story. Try: Open it up: start with \"how\", \"what\" or \"tell me about\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML005",
+          "level": "warning",
+          "message": {
+            "text": "Closed question: invites a yes/no instead of a story. Try: Open it up: \"How do you track it?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML007",
+          "level": "warning",
+          "message": {
+            "text": "2 questions in one turn. Try: Ask one at a time. Start with: \"Is overtime a big problem for you?\" and wait."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML008",
+          "level": "warning",
+          "message": {
+            "text": "Missed follow-up: a strong signal went unexplored. (cost: \"thousand dollars\"); next interviewer turn #25 moved on. Try: Dig in: \"'thousand dollars' \u2014 what did that cost you, and what did you do about it?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML004",
+          "level": "warning",
+          "message": {
+            "text": "Approval fishing: compliments feel good but carry no evidence. Try: Skip the approval check. Ask what they already did: \"What have you tried so far to fix this?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ML002",
+          "level": "warning",
+          "message": {
+            "text": "Future-tense trap: asks for a prediction, not past behaviour. Try: Ask about the past: \"When did you last try to solve this? What did you use?\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad_pitchy_interview.txt"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "interviewerScore": 3,
+        "grade": "F"
+      }
+    }
+  ]
+}

@@ -1,0 +1,846 @@
+{
+  "tool": "momtest-lint",
+  "version": "0.1.0",
+  "source": "bad_pitchy_interview.txt",
+  "format": "txt",
+  "interviewer": [
+    "Interviewer"
+  ],
+  "interviewer_detection": "most-questions",
+  "participants": [
+    "Participant 1"
+  ],
+  "score": 3,
+  "grade": "F",
+  "grade_label": "Pitch, not interview",
+  "scoring": {
+    "base": 100,
+    "total_penalty": 96.8,
+    "bonus": 0.0,
+    "bonus_cap": 5,
+    "talk_target_pct": 25,
+    "formula": "score = clamp(100 - sum(min(cap, per_hit * count)) + min(bonus_cap, 2 * good_questions), 0, 100); talk-ratio penalty = cap * (ratio - target) / (max - target)"
+  },
+  "hook": {
+    "leading_questions": 3,
+    "talk_ratio_pct": 59.6,
+    "future_tense_traps": 5
+  },
+  "metrics": {
+    "turns": 29,
+    "interviewer_turns": 15,
+    "participant_turns": 14,
+    "interviewer_words": 311,
+    "participant_words": 211,
+    "talk_ratio_pct": 59.6,
+    "questions": 15,
+    "open_questions": 12,
+    "good_questions": 0,
+    "avg_participant_words_per_turn": 15.1,
+    "longest_interviewer_turn_words": 90,
+    "duration_seconds": 216.0
+  },
+  "rules": [
+    {
+      "id": "ML001",
+      "name": "Leading question",
+      "description": "The question embeds the answer you hope to hear (\"Don't you find X frustrating?\").",
+      "count": 3,
+      "per_hit": 5,
+      "cap": 20,
+      "penalty": 15,
+      "display": "3"
+    },
+    {
+      "id": "ML002",
+      "name": "Future-tense trap",
+      "description": "Hypotheticals and predictions (\"Would you use...\", \"If we built...\"). People are optimistic liars about the future.",
+      "count": 5,
+      "per_hit": 4,
+      "cap": 16,
+      "penalty": 16,
+      "display": "5"
+    },
+    {
+      "id": "ML003",
+      "name": "Pitching",
+      "description": "The interviewer describes the solution or its features instead of learning about the problem.",
+      "count": 4,
+      "per_hit": 6,
+      "cap": 18,
+      "penalty": 18,
+      "display": "4"
+    },
+    {
+      "id": "ML004",
+      "name": "Compliment fishing",
+      "description": "Seeks approval (\"Do you like it?\", \"Isn't that great?\"). Compliments are not data.",
+      "count": 4,
+      "per_hit": 4,
+      "cap": 12,
+      "penalty": 12,
+      "display": "4"
+    },
+    {
+      "id": "ML005",
+      "name": "Closed question",
+      "description": "A yes/no question where an open \"how / what / tell me about\" question would yield a story.",
+      "count": 3,
+      "per_hit": 2,
+      "cap": 8,
+      "penalty": 6,
+      "display": "3"
+    },
+    {
+      "id": "ML006",
+      "name": "Interviewer talk ratio",
+      "description": "Share of all words spoken by the interviewer. Target <= 25%; the penalty grows linearly to the cap at 60%. Long monologues are highlighted for context.",
+      "count": 1,
+      "per_hit": 0,
+      "cap": 15,
+      "penalty": 14.8,
+      "display": "59.6%"
+    },
+    {
+      "id": "ML007",
+      "name": "Stacked question",
+      "description": "Several questions fired in one turn. The participant answers the easiest one; the rest are lost.",
+      "count": 2,
+      "per_hit": 3,
+      "cap": 9,
+      "penalty": 6,
+      "display": "2"
+    },
+    {
+      "id": "ML008",
+      "name": "Missed follow-up",
+      "description": "The participant gave a strong signal (emotion, workaround, cost/time, or a specific past story) and the interviewer moved on without digging in (why / tell me more / walk me through / last time).",
+      "count": 3,
+      "per_hit": 3,
+      "cap": 15,
+      "penalty": 9,
+      "display": "3"
+    }
+  ],
+  "good_behaviours": [
+    {
+      "id": "GB001",
+      "name": "Past-specific question",
+      "description": "Anchors on a real, recent event (\"the last time you...\", \"what happened\").",
+      "count": 0,
+      "per_hit": 2
+    },
+    {
+      "id": "GB002",
+      "name": "Walk-through prompt",
+      "description": "Asks them to narrate a real process step by step (\"walk me through...\").",
+      "count": 0,
+      "per_hit": 2
+    },
+    {
+      "id": "GB003",
+      "name": "Dig-deeper follow-up",
+      "description": "Follows a thread (\"why?\", \"tell me more\", \"what do you mean?\", \"for example?\").",
+      "count": 0,
+      "per_hit": 2
+    },
+    {
+      "id": "GB004",
+      "name": "Workaround / cost probe",
+      "description": "Probes current solutions, money and time (\"what have you tried?\", \"what does that cost?\").",
+      "count": 0,
+      "per_hit": 2
+    }
+  ],
+  "findings": [
+    {
+      "rule_id": "ML003",
+      "rule_name": "Pitching",
+      "turn_index": 0,
+      "message": "Pitching: describing your solution biases every answer that follows.",
+      "suggestion": "Park the pitch until the end. Ask instead: \"How are you handling this today?\"",
+      "quote": "So before we start, let me tell you a little bit about what we're building. It's called ShiftPal.",
+      "spans": [
+        [
+          99,
+          113
+        ],
+        [
+          137,
+          144
+        ],
+        [
+          225,
+          241
+        ],
+        [
+          280,
+          288
+        ],
+        [
+          308,
+          326
+        ],
+        [
+          330,
+          339
+        ],
+        [
+          428,
+          443
+        ],
+        [
+          446,
+          456
+        ],
+        [
+          509,
+          518
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML006",
+      "rule_name": "Interviewer talk ratio",
+      "turn_index": 0,
+      "message": "Monologue: 90 words in one interviewer turn.",
+      "suggestion": "Cut this to one short question and let them talk. Silence is fine.",
+      "quote": "Thanks so much for doing this, [NAME]! So before we start, let me tell you a little bit about what we're building. It's called ShiftPal. Ou…",
+      "spans": [],
+      "kind": "anti",
+      "scored": false
+    },
+    {
+      "rule_id": "ML001",
+      "rule_name": "Leading question",
+      "turn_index": 2,
+      "message": "Leading question: the wording suggests the answer.",
+      "suggestion": "Ask neutrally: \"What was the hardest part the last time you did that?\"",
+      "quote": "Scheduling is a huge pain for restaurant managers, right?",
+      "spans": [
+        [
+          49,
+          57
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML008",
+      "rule_name": "Missed follow-up",
+      "turn_index": 3,
+      "message": "Missed follow-up: a strong signal went unexplored. (cost: \"four hours\"); next interviewer turn #5 moved on.",
+      "suggestion": "Dig in: \"'four hours' — what did that cost you, and what did you do about it?\"",
+      "quote": "Honestly last Sunday I spent like four hours on it because two of my servers quit on the same day and I had to redo everything in my spreadsheet.",
+      "spans": [
+        [
+          54,
+          65
+        ],
+        [
+          79,
+          89
+        ],
+        [
+          178,
+          189
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML004",
+      "rule_name": "Compliment fishing",
+      "turn_index": 4,
+      "message": "Approval fishing: compliments feel good but carry no evidence.",
+      "suggestion": "Skip the approval check. Ask what they already did: \"What have you tried so far to fix this?\"",
+      "quote": "Do you like the idea of having an app do it for you?",
+      "spans": [
+        [
+          9,
+          20
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML002",
+      "rule_name": "Future-tense trap",
+      "turn_index": 6,
+      "message": "Future-tense trap: asks for a prediction, not past behaviour.",
+      "suggestion": "Ask about the past: \"When did you last try to solve this? What did you use?\"",
+      "quote": "Would you use something like that?",
+      "spans": [
+        [
+          79,
+          88
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML002",
+      "rule_name": "Future-tense trap",
+      "turn_index": 6,
+      "message": "Future-tense trap: asks for a prediction, not past behaviour.",
+      "suggestion": "Ask about the past: \"When did you last try to solve this? What did you use?\"",
+      "quote": "And would your staff use it too?",
+      "spans": [
+        [
+          118,
+          127
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML003",
+      "rule_name": "Pitching",
+      "turn_index": 6,
+      "message": "Pitching: describing your solution biases every answer that follows.",
+      "suggestion": "Park the pitch until the end. Ask instead: \"How are you handling this today?\"",
+      "quote": "Imagine an app that just builds the schedule for you while you sleep. Would you use something like that?",
+      "spans": [
+        [
+          9,
+          23
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML007",
+      "rule_name": "Stacked question",
+      "turn_index": 6,
+      "message": "2 questions in one turn.",
+      "suggestion": "Ask one at a time. Start with: \"Would you use something like that?\" and wait.",
+      "quote": "Would you use something like that? And would your staff use it too?",
+      "spans": [
+        [
+          79,
+          113
+        ],
+        [
+          114,
+          146
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML004",
+      "rule_name": "Compliment fishing",
+      "turn_index": 8,
+      "message": "Approval fishing: compliments feel good but carry no evidence.",
+      "suggestion": "Skip the approval check. Ask what they already did: \"What have you tried so far to fix this?\"",
+      "quote": "Isn't that great?",
+      "spans": [
+        [
+          9,
+          25
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML002",
+      "rule_name": "Future-tense trap",
+      "turn_index": 10,
+      "message": "Future-tense trap: asks for a prediction, not past behaviour.",
+      "suggestion": "Ask about real spend: \"What are you paying to deal with this today? What did you try before?\"",
+      "quote": "How much would you pay for something like that?",
+      "spans": [
+        [
+          193,
+          202
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML003",
+      "rule_name": "Pitching",
+      "turn_index": 10,
+      "message": "Pitching: describing your solution biases every answer that follows.",
+      "suggestion": "Park the pitch until the end. Ask instead: \"How are you handling this today?\"",
+      "quote": "So with our app the swap gets approved automatically if the person is qualified for that station. We also built a labor cost dashboard that shows you overtime before it happens.",
+      "spans": [
+        [
+          9,
+          21
+        ],
+        [
+          14,
+          21
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML001",
+      "rule_name": "Leading question",
+      "turn_index": 12,
+      "message": "Leading question: the wording suggests the answer.",
+      "suggestion": "Remove the embedded answer: \"How did that go the last time it came up?\"",
+      "quote": "Don't you think it's worth more than that if it saves you four hours a week?",
+      "spans": [
+        [
+          0,
+          9
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML002",
+      "rule_name": "Future-tense trap",
+      "turn_index": 14,
+      "message": "Future-tense trap: asks for a prediction, not past behaviour.",
+      "suggestion": "Ask about real spend: \"What are you paying to deal with this today? What did you try before?\"",
+      "quote": "Would you pay forty nine?",
+      "spans": [
+        [
+          0,
+          9
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML005",
+      "rule_name": "Closed question",
+      "turn_index": 16,
+      "message": "Closed question: invites a yes/no instead of a story.",
+      "suggestion": "Open it up: \"How do you use any scheduling software today?\"",
+      "quote": "Do you use any scheduling software today?",
+      "spans": [
+        [
+          9,
+          11
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML008",
+      "rule_name": "Missed follow-up",
+      "turn_index": 17,
+      "message": "Missed follow-up: a strong signal went unexplored. (workaround: \"cancelled\"); next interviewer turn #19 moved on.",
+      "suggestion": "Dig in: \"You mentioned 'cancelled'. Walk me through exactly how you do that.\"",
+      "quote": "We tried one of those apps last year but we cancelled after two months.",
+      "spans": [
+        [
+          27,
+          36
+        ],
+        [
+          44,
+          53
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML003",
+      "rule_name": "Pitching",
+      "turn_index": 18,
+      "message": "Pitching: describing your solution biases every answer that follows.",
+      "suggestion": "Park the pitch until the end. Ask instead: \"How are you handling this today?\"",
+      "quote": "If we built a feature that predicts how busy you'll be from the weather, would that be useful?",
+      "spans": [
+        [
+          67,
+          75
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML004",
+      "rule_name": "Compliment fishing",
+      "turn_index": 18,
+      "message": "Approval fishing: compliments feel good but carry no evidence.",
+      "suggestion": "Skip the approval check. Ask what they already did: \"What have you tried so far to fix this?\"",
+      "quote": "If we built a feature that predicts how busy you'll be from the weather, would that be useful?",
+      "spans": [
+        [
+          137,
+          157
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML001",
+      "rule_name": "Leading question",
+      "turn_index": 20,
+      "message": "Leading question: the wording suggests the answer.",
+      "suggestion": "Remove the embedded answer: \"How did that go the last time it came up?\"",
+      "quote": "And you'd recommend it to other managers, right?",
+      "spans": [
+        [
+          40,
+          48
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML005",
+      "rule_name": "Closed question",
+      "turn_index": 22,
+      "message": "Closed question: invites a yes/no instead of a story.",
+      "suggestion": "Open it up: start with \"how\", \"what\" or \"tell me about\".",
+      "quote": "Is overtime a big problem for you?",
+      "spans": [
+        [
+          9,
+          11
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML005",
+      "rule_name": "Closed question",
+      "turn_index": 22,
+      "message": "Closed question: invites a yes/no instead of a story.",
+      "suggestion": "Open it up: \"How do you track it?\"",
+      "quote": "Do you track it?",
+      "spans": [
+        [
+          44,
+          46
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML007",
+      "rule_name": "Stacked question",
+      "turn_index": 22,
+      "message": "2 questions in one turn.",
+      "suggestion": "Ask one at a time. Start with: \"Is overtime a big problem for you?\" and wait.",
+      "quote": "Is overtime a big problem for you? Do you track it?",
+      "spans": [
+        [
+          9,
+          43
+        ],
+        [
+          44,
+          60
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML008",
+      "rule_name": "Missed follow-up",
+      "turn_index": 23,
+      "message": "Missed follow-up: a strong signal went unexplored. (cost: \"thousand dollars\"); next interviewer turn #25 moved on.",
+      "suggestion": "Dig in: \"'thousand dollars' — what did that cost you, and what did you do about it?\"",
+      "quote": "Last month we were almost two thousand dollars over on labor and I had to explain it in a meeting.",
+      "spans": [
+        [
+          67,
+          77
+        ],
+        [
+          97,
+          113
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML004",
+      "rule_name": "Compliment fishing",
+      "turn_index": 24,
+      "message": "Approval fishing: compliments feel good but carry no evidence.",
+      "suggestion": "Skip the approval check. Ask what they already did: \"What have you tried so far to fix this?\"",
+      "quote": "Pretty cool, right?",
+      "spans": [
+        [
+          97,
+          116
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    },
+    {
+      "rule_id": "ML002",
+      "rule_name": "Future-tense trap",
+      "turn_index": 26,
+      "message": "Future-tense trap: asks for a prediction, not past behaviour.",
+      "suggestion": "Ask about the past: \"When did you last try to solve this? What did you use?\"",
+      "quote": "Will you sign up for the beta when it opens?",
+      "spans": [
+        [
+          0,
+          8
+        ]
+      ],
+      "kind": "anti",
+      "scored": true
+    }
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Thanks so much for doing this, [NAME]! So before we start, let me tell you a little bit about what we're building. It's called ShiftPal. Our app lets restaurant managers build the whole weekly schedule in about five minutes. It automatically matches shifts to staff availability, it syncs with your POS, and the killer feature is one-click shift swaps, so staff can trade shifts with each other without texting you at midnight. We're launching a free trial next month and pricing starts at forty nine dollars per month per location.",
+      "line": 4,
+      "start": 4.0
+    },
+    {
+      "index": 1,
+      "speaker": "Participant 1",
+      "role": "P",
+      "text": "Okay, sounds interesting.",
+      "line": 5,
+      "start": 62.0
+    },
+    {
+      "index": 2,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Scheduling is a huge pain for restaurant managers, right?",
+      "line": 6,
+      "start": 65.0
+    },
+    {
+      "index": 3,
+      "speaker": "Participant 1",
+      "role": "P",
+      "text": "Yeah, it's not my favorite part of the week. Honestly last Sunday I spent like four hours on it because two of my servers quit on the same day and I had to redo everything in my spreadsheet.",
+      "line": 7,
+      "start": 69.0
+    },
+    {
+      "index": 4,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Totally. Do you like the idea of having an app do it for you?",
+      "line": 8,
+      "start": 85.0
+    },
+    {
+      "index": 5,
+      "speaker": "Participant 1",
+      "role": "P",
+      "text": "I mean, sure, if it actually works.",
+      "line": 9,
+      "start": 89.0
+    },
+    {
+      "index": 6,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "It does! Imagine an app that just builds the schedule for you while you sleep. Would you use something like that? And would your staff use it too?",
+      "line": 10,
+      "start": 92.0
+    },
+    {
+      "index": 7,
+      "speaker": "Participant 1",
+      "role": "P",
+      "text": "I'd probably try it. My staff are mostly college kids so they're on their phones anyway.",
+      "line": 11,
+      "start": 101.0
+    },
+    {
+      "index": 8,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Exactly. Isn't that great? They could swap shifts right from their phone.",
+      "line": 12,
+      "start": 107.0
+    },
+    {
+      "index": 9,
+      "speaker": "Participant 1",
+      "role": "P",
+      "text": "That would be nice. The texting thing drives me crazy. I get texts at like one in the morning, can you cover for me, can Jake take my Saturday, and I'm the one who has to sort it out.",
+      "line": 13,
+      "start": 112.0
+    },
+    {
+      "index": 10,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Yeah. So with our app the swap gets approved automatically if the person is qualified for that station. We also built a labor cost dashboard that shows you overtime before it happens. How much would you pay for something like that?",
+      "line": 14,
+      "start": 126.0
+    },
+    {
+      "index": 11,
+      "speaker": "Participant 1",
+      "role": "P",
+      "text": "I don't know. Maybe thirty bucks a month? I'd have to ask the owner.",
+      "line": 15,
+      "start": 138.0
+    },
+    {
+      "index": 12,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Don't you think it's worth more than that if it saves you four hours a week?",
+      "line": 16,
+      "start": 143.0
+    },
+    {
+      "index": 13,
+      "speaker": "Participant 1",
+      "role": "P",
+      "text": "I guess, when you put it that way.",
+      "line": 17,
+      "start": 148.0
+    },
+    {
+      "index": 14,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Would you pay forty nine?",
+      "line": 18,
+      "start": 151.0
+    },
+    {
+      "index": 15,
+      "speaker": "Participant 1",
+      "role": "P",
+      "text": "Probably, yeah.",
+      "line": 19,
+      "start": 153.0
+    },
+    {
+      "index": 16,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Awesome. Do you use any scheduling software today?",
+      "line": 20,
+      "start": 155.0
+    },
+    {
+      "index": 17,
+      "speaker": "Participant 1",
+      "role": "P",
+      "text": "We tried one of those apps last year but we cancelled after two months. It was a whole thing.",
+      "line": 21,
+      "start": 158.0
+    },
+    {
+      "index": 18,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Got it. Our onboarding is way simpler, we do the setup for you. If we built a feature that predicts how busy you'll be from the weather, would that be useful?",
+      "line": 22,
+      "start": 165.0
+    },
+    {
+      "index": 19,
+      "speaker": "Participant 1",
+      "role": "P",
+      "text": "Sure, I think so.",
+      "line": 23,
+      "start": 175.0
+    },
+    {
+      "index": 20,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "And you'd recommend it to other managers, right?",
+      "line": 24,
+      "start": 177.0
+    },
+    {
+      "index": 21,
+      "speaker": "Participant 1",
+      "role": "P",
+      "text": "If it works, yeah, I know a few people.",
+      "line": 25,
+      "start": 180.0
+    },
+    {
+      "index": 22,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Amazing. Is overtime a big problem for you? Do you track it?",
+      "line": 26,
+      "start": 183.0
+    },
+    {
+      "index": 23,
+      "speaker": "Participant 1",
+      "role": "P",
+      "text": "Sometimes. The owner yells at me about it at the end of the month. Last month we were almost two thousand dollars over on labor and I had to explain it in a meeting.",
+      "line": 27,
+      "start": 187.0
+    },
+    {
+      "index": 24,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "That's exactly what the dashboard fixes. You'd get an alert before anyone goes over forty hours. Pretty cool, right?",
+      "line": 28,
+      "start": 200.0
+    },
+    {
+      "index": 25,
+      "speaker": "Participant 1",
+      "role": "P",
+      "text": "Yeah, that's cool.",
+      "line": 29,
+      "start": 207.0
+    },
+    {
+      "index": 26,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Will you sign up for the beta when it opens?",
+      "line": 30,
+      "start": 209.0
+    },
+    {
+      "index": 27,
+      "speaker": "Participant 1",
+      "role": "P",
+      "text": "Sure, send me the link. My email is [EMAIL] or just text me at [PHONE].",
+      "line": 31,
+      "start": 212.0
+    },
+    {
+      "index": 28,
+      "speaker": "Interviewer",
+      "role": "I",
+      "text": "Perfect. Thanks so much, this was super validating!",
+      "line": 32,
+      "start": 220.0
+    }
+  ]
+}

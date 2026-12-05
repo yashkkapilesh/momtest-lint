@@ -1,0 +1,47 @@
+name: New rule proposal
+description: Propose a new interviewing anti-pattern or good behaviour to detect
+labels: ["new-rule"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Rule name
+      placeholder: "e.g. Solution-first question"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: ["Anti-pattern (penalised)", "Good behaviour (credited)"]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it matter?
+      description: Link to The Mom Test, JTBD or other interviewing guidance if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples that SHOULD trigger
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: counterexamples
+    attributes:
+      label: Examples that should NOT trigger
+      render: text
+  - type: textarea
+    id: detection
+    attributes:
+      label: Deterministic detection idea
+      description: Regex, turn-taking metric, etc. Rules must not depend on an LLM.
+  - type: input
+    id: weight
+    attributes:
+      label: Suggested weight
+      placeholder: "e.g. -3 per hit, cap 9"
